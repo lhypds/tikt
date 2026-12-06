@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import * as api from "../../api.js";
+import { track } from "../../track.js";
 
 const storageKey = "tikt:user";
 const AuthContext = createContext(null);
@@ -40,6 +41,7 @@ export function AuthProvider({ children }) {
     const data = await api.login(username);
     localStorage.setItem(storageKey, data.user.username);
     setUser(data.user);
+    track("login");
     return data.user;
   }
 
@@ -54,6 +56,7 @@ export function AuthProvider({ children }) {
     await api.logout().catch(() => {});
     localStorage.removeItem(storageKey);
     setUser(null);
+    track("logout");
   }
 
   return <AuthContext.Provider value={{ user, ready, login, register, logout }}>{children}</AuthContext.Provider>;
