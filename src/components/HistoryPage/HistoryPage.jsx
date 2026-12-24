@@ -36,6 +36,21 @@ export default function HistoryPage() {
     }
   }
 
+  async function handleEditTime(knotId, time) {
+    setDeleteError("");
+    try {
+      const { knot: updated } = await api.updateKnotTime(knotId, time);
+      setKnots((current) =>
+        current
+          .map((knot) => (knot.id === knotId ? updated : knot))
+          .sort((a, b) => b.time.localeCompare(a.time) || b.id - a.id),
+      );
+    } catch (requestError) {
+      setDeleteError(requestError.message);
+      throw requestError;
+    }
+  }
+
   return (
     <div className="page-shell">
       <Header back />
@@ -72,6 +87,7 @@ export default function HistoryPage() {
                   knot={knot}
                   formattedTime={formattedTime}
                   onDelete={handleDelete}
+                  onEditTime={handleEditTime}
                 />
               );
             })}

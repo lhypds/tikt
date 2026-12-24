@@ -14,6 +14,7 @@ import {
   getKnots,
   getUser,
   renameKnotName,
+  updateKnotTime,
 } from "./db.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -239,6 +240,18 @@ app.post("/api/knots", requireSession, (req, res) => {
     ...location,
   });
   res.status(201).json({ knot });
+});
+
+app.patch("/api/knots/:knotId", requireSession, (req, res) => {
+  const knotId = Number(req.params.knotId);
+  if (!Number.isInteger(knotId) || knotId < 1) {
+    return res.status(400).json({ error: "记录 ID 无效" });
+  }
+  const time = new Date(req.body?.time ?? NaN);
+  if (Number.isNaN(time.getTime())) return res.status(400).json({ error: "记录时间无效" });
+  const knot = updateKnotTime(req.user.id, knotId, time.toISOString());
+  if (!knot) return res.status(404).json({ error: "记录不存在", code: "KNOT_NOT_FOUND" });
+  res.json({ knot });
 });
 
 app.delete("/api/knots/:knotId", requireSession, (req, res) => {

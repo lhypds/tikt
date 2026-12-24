@@ -35,6 +35,8 @@ export default function KnotStatsPage({ nameId }) {
   const [error, setError] = useState("");
   const [deleteError, setDeleteError] = useState("");
   const [filter, setFilter] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
+  const [pointedId, setPointedId] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -82,6 +84,18 @@ export default function KnotStatsPage({ nameId }) {
     [visibleKnots],
   );
 
+  // The knot tapped in the list, for as long as it is still among the ones shown.
+  const focusKnot = useMemo(
+    () => locatedKnots.find((knot) => knot.id === selectedId) ?? null,
+    [locatedKnots, selectedId],
+  );
+
+  // The knot the pointer rests on in the list.
+  const pointedKnot = useMemo(
+    () => locatedKnots.find((knot) => knot.id === pointedId) ?? null,
+    [locatedKnots, pointedId],
+  );
+
   function toggleFilter(next) {
     setFilter((current) =>
       current && current.type === next.type && current.key === next.key ? null : next,
@@ -95,6 +109,22 @@ export default function KnotStatsPage({ nameId }) {
       setStats((current) => ({
         ...current,
         knots: current.knots.filter((knot) => knot.id !== knotId),
+      }));
+    } catch (requestError) {
+      setDeleteError(requestError.message);
+      throw requestError;
+    }
+  }
+
+  async function handleEditTime(knotId, time) {
+    setDeleteError("");
+    try {
+      const { knot: updated } = await api.updateKnotTime(knotId, time);
+      setStats((current) => ({
+        ...current,
+        knots: current.knots
+          .map((knot) => (knot.id === knotId ? updated : knot))
+          .sort((a, b) => b.time.localeCompare(a.time) || b.id - a.id),
       }));
     } catch (requestError) {
       setDeleteError(requestError.message);
@@ -128,7 +158,7 @@ export default function KnotStatsPage({ nameId }) {
               selected={filter}
               onSelect={(type, key) => toggleFilter({ type, key })}
             />
-            {hasLocations && <KnotMap knots={locatedKnots} />}
+            {hasLocations && <KnotMap knots={locatedKnots} focus={focusKnot} pointed={pointedKnot} />}
             <section className="stats-list">
               {deleteError && (
                 <p className="history-error" role="alert">
@@ -163,6 +193,12 @@ export default function KnotStatsPage({ nameId }) {
                       knot={knot}
                       formattedTime={formattedTime}
                       onDelete={handleDelete}
+                      onEditTime={handleEditTime}
+                      onSelect={(picked) => setSelectedId((current) => (current === picked.id ? null : picked.id))}
+                      onPoint={(pointed, on) =>
+                        setPointedId((current) => (on ? pointed.id : current === pointed.id ? null : current))
+                      }
+                      selected={focusKnot?.id === knot.id}
                     />
                   );
                 })}

@@ -138,6 +138,12 @@ const deleteKnotById = db.prepare(`
   WHERE id = ? AND user_id = ?
 `);
 
+const updateKnotTimeById = db.prepare(`
+  UPDATE knots
+  SET time = ?
+  WHERE id = ? AND user_id = ?
+`);
+
 const insertKnotName = db.prepare(`
   INSERT OR IGNORE INTO knot_names (user_id, name)
   VALUES (?, ?)
@@ -218,6 +224,11 @@ export function getKnotNames(userId, limit = 8) {
 
 export function deleteKnot(userId, knotId) {
   return deleteKnotById.run(knotId, userId).changes > 0;
+}
+
+export function updateKnotTime(userId, knotId, time) {
+  if (updateKnotTimeById.run(time, knotId, userId).changes === 0) return null;
+  return selectKnotById.get(knotId, userId);
 }
 
 export function getKnotNameStats(userId, nameId) {

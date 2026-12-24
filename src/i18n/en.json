@@ -64,7 +64,8 @@
     "subtitle": "a knot is an event",
     "empty": "No records yet",
     "delete": "Delete",
-    "deleting": "Deleting"
+    "deleting": "Deleting",
+    "editTime": "Edit time"
   },
   "knots": {
     "title": "Ropes",

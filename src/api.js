@@ -42,4 +42,6 @@ export const deleteKnotName = (nameId) => tracked("delete_knot_name", `/api/knot
 export const getKnotNameStats = (nameId) => tracked("view_knot_stats", `/api/knot-names/${nameId}/stats`);
 export const createKnot = (knot) =>
   tracked("record_knot", "/api/knots", { method: "POST", body: JSON.stringify(knot) });
+export const updateKnotTime = (knotId, time) =>
+  tracked("edit_knot_time", `/api/knots/${knotId}`, { method: "PATCH", body: JSON.stringify({ time }) });
 export const deleteKnot = (knotId) => tracked("delete_knot", `/api/knots/${knotId}`, { method: "DELETE" });

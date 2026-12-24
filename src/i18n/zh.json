@@ -64,7 +64,8 @@
     "subtitle": "一个结就是一个事件",
     "empty": "还没有记录",
     "delete": "删除",
-    "deleting": "删除中"
+    "deleting": "删除中",
+    "editTime": "编辑时间"
   },
   "knots": {
     "title": "绳",

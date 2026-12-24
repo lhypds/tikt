@@ -64,7 +64,8 @@
     "subtitle": "結はできごとのこと",
     "empty": "まだ記録がありません",
     "delete": "削除",
-    "deleting": "削除中"
+    "deleting": "削除中",
+    "editTime": "時刻を編集"
   },
   "knots": {
     "title": "縄",

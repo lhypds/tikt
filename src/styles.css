@@ -707,6 +707,36 @@ a {
   color: var(--muted);
 }
 
+.knot-time-edit {
+  display: inline-flex;
+  padding: 2px;
+  margin: -2px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.knot-time-edit:hover {
+  color: var(--ink);
+}
+
+.knot-time-input {
+  padding: 0 2px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.knot-time-input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.knot-time-edit svg,
 .knot-geo svg {
   width: 10px;
   height: 10px;
@@ -762,21 +792,95 @@ a {
 }
 
 /* Mapbox draws its own chrome rounded and shadowed; this is a black-and-white page. */
+.knot-map .mapboxgl-popup {
+  z-index: 5;
+}
+
 .knot-map .mapboxgl-popup-content {
-  padding: 4px 8px;
+  padding: 8px 10px;
   border: 1px solid var(--ink);
   border-radius: 0;
   box-shadow: none;
+  font-family: var(--sans);
+  font-size: 12px;
+}
+
+.knot-map .mapboxgl-popup-tip {
+  display: none;
+}
+
+/* The card for a row in the list is only read; the pointer is down there. */
+.knot-map .knot-map-card-popup {
+  pointer-events: none;
+}
+
+.knot-map-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.knot-map-card span {
   font-family: var(--mono);
   font-size: 10px;
 }
 
-.knot-map .mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip {
-  border-top-color: var(--ink);
+.knot-map {
+  /* Scrolled back into sight on a pick, clear of the sticky top bar. */
+  scroll-margin: 70px 0 16px;
 }
 
-.knot-map .mapboxgl-popup-anchor-top .mapboxgl-popup-tip {
-  border-bottom-color: var(--ink);
+/* A knot's pin. The box is the drawing alone, so its bottom edge is the point. */
+.knot-map-marker {
+  width: 28px;
+  aspect-ratio: 24 / 21.6;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* The pin picked or pointed at in the list, or under the pointer: turned over,
+   and above the others. */
+.knot-map-marker:hover svg,
+.knot-map-marker.is-lit svg {
+  fill: #000;
+  stroke: #fff;
+}
+
+.knot-map-marker:hover circle,
+.knot-map-marker.is-lit circle {
+  fill: #fff;
+}
+
+.knot-map-marker.is-lit {
+  z-index: 2;
+}
+
+.knot-map-marker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 0.857;
+  stroke-linejoin: round;
+}
+
+.knot-map-marker circle {
+  fill: #000;
+  stroke: none;
+}
+
+@media (hover: hover) {
+  .history-knot-row:hover {
+    background: var(--soft);
+  }
+}
+
+.history-knot-item.is-selected .knot-geo {
+  color: var(--ink);
 }
 
 .knot-map .mapboxgl-ctrl-attrib {
